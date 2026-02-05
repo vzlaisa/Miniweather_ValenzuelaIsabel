@@ -1,12 +1,15 @@
 package valenzuela.isabel.miniweather_valenzuelai
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,5 +27,32 @@ class MainActivity : AppCompatActivity() {
         val ivWeather = findViewById<ImageView>(R.id.ivWeather)
         val tvTemperature = findViewById<TextView>(R.id.tvTemperature)
         val tvWeather = findViewById<TextView>(R.id.tvWeather)
+        val btnChangeWeather = findViewById<Button>(R.id.btnChangeWeather)
+
+        tvGreeting.setText("Buenas noches!")
+        tvCity.setText("Ciudad Obregón")
+        tvTemperature.setText("20°")
+        tvWeather.setText("Nublado")
+        ivWeather.setImageResource(R.drawable.ic_cloudy)
+        btnChangeWeather.setText("Cambiar el clima")
+
+        var indice = 0
+        fun cambiarClima(tvWeather: TextView, ivWeather: ImageView) {
+            val climas = listOf("Soleado", "Nublado", "Lluvioso", "Nieve", "Tormenta", "Ventoso")
+            val icons = listOf(R.drawable.ic_sunny, R.drawable.ic_cloudy, R.drawable.ic_rainy, R.drawable.ic_snowy, R.drawable.ic_snowy, R.drawable.ic_windy)
+
+            tvWeather.text = climas[indice]
+            ivWeather.setImageResource(icons[indice])
+
+            indice = (indice + 1) % climas.size
+        }
+
+        btnChangeWeather.setOnClickListener {
+            cambiarClima(tvWeather, ivWeather)
+
+            val intent = Intent(this, SecondActivity::class.java)
+            startActivity(intent)
+        }
+
     }
 }
