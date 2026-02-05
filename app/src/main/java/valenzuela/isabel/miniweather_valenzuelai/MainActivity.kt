@@ -22,6 +22,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        // Crear variables de los componentes
         val tvGreeting = findViewById<TextView>(R.id.tvGreeting)
         val tvCity = findViewById<TextView>(R.id.tvCity)
         val ivWeather = findViewById<ImageView>(R.id.ivWeather)
@@ -29,6 +30,7 @@ class MainActivity : AppCompatActivity() {
         val tvWeather = findViewById<TextView>(R.id.tvWeather)
         val btnChangeWeather = findViewById<Button>(R.id.btnChangeWeather)
 
+        // Asignarles datos iniciales
         tvGreeting.setText("Buenas noches!")
         tvCity.setText("Ciudad Obregón")
         tvTemperature.setText("20°")
@@ -36,8 +38,10 @@ class MainActivity : AppCompatActivity() {
         ivWeather.setImageResource(R.drawable.ic_cloudy)
         btnChangeWeather.setText("Cambiar el clima")
 
+        // Función para cambiar el clima
         var indice = 0
         fun cambiarClima(tvWeather: TextView, ivWeather: ImageView) {
+            // Las listas van sincronizadas con los indices
             val climas = listOf("Soleado", "Nublado", "Lluvioso", "Nieve", "Tormenta", "Ventoso")
             val icons = listOf(R.drawable.ic_sunny, R.drawable.ic_cloudy, R.drawable.ic_rainy, R.drawable.ic_snowy, R.drawable.ic_snowy, R.drawable.ic_windy)
 
@@ -47,6 +51,7 @@ class MainActivity : AppCompatActivity() {
             indice = (indice + 1) % climas.size
         }
 
+        // Evento para cambiar el clima, se incluye el intent para lanzar la segunda activity
         btnChangeWeather.setOnClickListener {
             cambiarClima(tvWeather, ivWeather)
 
